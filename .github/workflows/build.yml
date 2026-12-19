@@ -37,9 +37,9 @@ jobs:
             --remove-comments \
             --remove-optional-tags \
             --remove-redundant-attributes \
-            --remove-script-type-attributes \
-            --minify-css true \
-            --minify-js true \
+            --remove-default-type-attributes \
+            --minify-css \
+            --minify-js \
             index.html > public/index.html
             
       - name: Create 404 page
@@ -47,6 +47,9 @@ jobs:
         
       - name: Create CNAME file
         run: echo -n "shawntoffel.com" > ./public/CNAME
+
+      - name: Copy public key
+        run: cp publickey.asc public/publickey.asc
         
       - name: Setup Pages
         uses: actions/configure-pages@v5
